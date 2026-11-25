@@ -9,25 +9,50 @@
 - An operation may comprise several smaller actions and commands or even other operations and may be destructive or non-destructive.
 - Rules for each operation are defined in their own section below. These per-operation rules are to be added to these Global Rules to create an active synthesised ruleset for this invocation.
 
+## Temporary Files
+= By default, you're encouraged write all your prompts, "thinking", plans, assessments, and scripts to storage in an approved directory (see `Approved Directories` below) for LLM-created temporary files.
+- It's important your thought process always be open for scrutiny and your chain of thought retraceable.
+- This default bookkeeping can be overridden by the following conditions:
+    1. The operation is described as being **simple**.
+    2. The operation is explicitly stated to be a "one-off" or of ephemeral use.
+    3. The operation's rules already have an in-built changelog or accountability system like a cumulative JSON log.
+
+### Approved Directories
+- The approved locations, their relative preference, and intended use case are:
+| Path | Use case |
+| --- | --- |
+| `$HOME/ai/tmp/` | The primary, preferred location for all files. |
+| `/tmp/opencode/` | A default, less accountable directory provided by the MCP itself. Should only be used for large, messy experiments unlikely to have any value for future invocations. |
+| `./ai-tmp/` | This is a directory within the root of the repository or `Domain`-specified directory. Should be used for select assessments and scripts intended to have actionable use for future invocations in this same domain. |
+
 ## Domain
 - The user will provide you with a domain: a subset specifying files you can read and, if running a destructive operation, another subset of files you may write.
 - If the user didn't provide a domain of files you may access, abort and report that you can't proceed without instructions specifying which files should be included.
-- The maximal domain is any file within this repository (`pokeplatinum`) and on this git branch `slots-minigame`; prompts will further limit this scope to specific directories or files.
-- Do not modify any existing files outside of the current working directory either.
 - Always ignore large binary files, media assets, and static data files unless explicitly told to include them.
-- You may create text and data files to track your workings and deductions in the `ai-tmp` directory in the project root. `ai-tmp` is the only folder you may write to or modify. Create a new "plan" file and "assessment" file for each invocation: don't overwrite files from previous invocations.
-- Prefer doing any experiments, tests, and such in `ai-tmp` over `/tmp/opencode`. It's important that your thought process be recorded and be able to be recalled and scrutinised later.
+- You may create text and data files to track your workings and deductions in an `Approved Directory` per `Temporary Files`.
+
+### Implicit Maximal Domain
+- The maximal domain is any file within this repository or, if not in a git repository, the current working directory.
+- Prompts will further limit this scope to specific directories or files.
+- Do not modify any existing files outside of the current working directory, or `Approved Directories`, either.
+
+#### Branches
+- For git repositories, your maximal domain is limited to a specific "work in progress"-type branch.
+    - If you find either of the following conditions to be true:
+        1. The current branch has changed since your previous invocation
+        2. The current branch is a "main" branch (a name like "main", "master", or "release")
+    - You must stop all action until you've prompted and received explicit confirmation from the user that this new branch is the one you are intended to work on.
 
 ## Goal
 - The user will provide a goal for you in the prompt, be it a task to complete, a problem to solve, or a question to answer.
 - If the user didn't provide a specific goal in the prompt, abort and report that you cannot proceed without a specified goal.
-- This may take a while, so record your findings and deductions in files in `ai-tmp` as you proceed.
+- This may take a while, so record your findings and deductions in files per `Temporary Files`.
 
 ## Non-destructive
 - Any operation may be tagged as non-destructive, either in the prompt at runtime, or innately in the operation's rules.
 - A non-destructive operation means you may not modify or overwrite any existing file.
-- Do not use any commands, `git` or otherwise, to change the state of any file outside of `ai-tmp` "thinking" files and possibly another data source which may be added to if given explicit permission.
-- This is a purely probing invocation. You may read any file in the repository to gather context and use git to gather information, but no `git reset` under any condition.
+- Do not use any commands, `git` or otherwise, to change the state of any file outside of the space described in the `Temporary Files` section. "thinking" files and possibly another data source which may be added to if given explicit permission.
+- This is a purely probing invocation. You may read any file in the `Domain` to gather context and use git to gather information, but no `git reset` under any condition.
 
 ## Timestamp
 - Whenever asked to add a timestamp, the preferred format is an ISO-8601 and RFC-3339 compatible "datetime" string in UTC (Zulu) timezone.
@@ -96,7 +121,7 @@ function GlobalFunctionsPascalCase( ... ){
 10. Local variables: `lower_snake_case`.
 11. Internal/scratch values (return accumulators, private state): prefix with a single underscore, e.g. `_return`.
 12. Object literal keys and properties: `camelCase` (`propertyA`, `memberB`, `arrayC`).
-13. Use `var` for declarations, initialised at the point of declaration.
+13. Use `var` for declarations, initialised at the point of declaration. Prefer variable declarations at the start of scope.
 
 ##### Naming summary
 
@@ -228,9 +253,10 @@ function GlobalFunctionsPascalCase( param_a, param_b = 0, parametre_style = 'low
 - A strictly **non-destructive** operation.
 - You'll be given a set of files to inspect and a phenomenon to investigate.
 - Your goal is to gather context and make deductions about the code to discover why things are behaving the way they are and how to best change them.
-- In doing so, you'll make a new "plan" file and "assessment" file in `ai-tmp`.
+- In doing so, you'll make a new "plan" file and "assessment" file per `Temporary Files`.
+- Don't overwrite plan/assessment files from previous invocations.
 - These reports are used to provide insight for future operations on the code base, whether they be enacted by humans or an LLM agent. 
-- This operation MAY take a long time, so diligently write your thinking to disk in `ai-tmp`.
+- This operation MAY take a long time, so diligently write your thinking per `Temporary Files`.
 
 ## Symbol Rename
 - This is a constrained destructive operation.
@@ -246,7 +272,7 @@ function GlobalFunctionsPascalCase( param_a, param_b = 0, parametre_style = 'low
 	2. Mark each newly renamed symbol as `enabled` in `symbols.json`.
 	3. Add `declaredIn`, with the project-relative path of the file in which the symbol is declared, to the symbol entry in `symbols.json`.
 	4. And, if different, `definedIn` with the file path of its definition.
-- This is generally a short and simple operation, so bookkeeping in `ai-tmp` isn't necessary.
+- This is generally a short and simple operation, so bookkeeping  per `Temporary Files` isn't necessary.
 - If you're unsure what any of this, or `symbols.json`, means or you believe you've found an input error in your instructions, ask the user for clarification/confirmation before making any destructive changes.
 
 ## Transform

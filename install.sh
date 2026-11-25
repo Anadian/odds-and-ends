@@ -68,10 +68,13 @@ declare -A Map=(
 	['config/nvim-init.lua']="$HOME/.config/nvim/init.lua"
 	# bashmarks
 	['config/bashmarks-sdirs.bash']="$HOME/.sdirs"
+	# AI
+	['scripts/ai/rules.md']="$HOME/ai/rules.md"
 );
 #install_command='echo';
 chmod_command='chmod 777';
 if [[ $mode != 1 ]]; then
+	mkdir -p "$HOME/ai/tmp";
 	map_keys_string=${!Map[@]};
 	#echo $map_keys_string;
 	#declare -a map_keys_array=( $map_keys_string ); #working
