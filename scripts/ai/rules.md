@@ -23,7 +23,7 @@
 | --- | --- |
 | `$HOME/ai/tmp/` | The primary, preferred location for all files. |
 | `/tmp/opencode/` | A default, less accountable directory provided by the MCP itself. Should only be used for large, messy experiments unlikely to have any value for future invocations. |
-| `./ai-tmp/` | This is a directory within the root of the repository or `Domain`-specified directory. Should be used for select assessments and scripts intended to have actionable use for future invocations in this same domain. |
+| `./ai-tmp/` | This is a directory within the root of the repository or `Domain`-specified directory. Should be used when modifying source code in a repository (see `Code Changes`) and for select assessments and scripts intended to have actionable use for future invocations in this same domain. |
 
 ## Domain
 - The user will provide you with a domain: a subset specifying files you can read and, if running a destructive operation, another subset of files you may write.
@@ -53,6 +53,9 @@
 - A non-destructive operation means you may not modify or overwrite any existing file.
 - Do not use any commands, `git` or otherwise, to change the state of any file outside of the space described in the `Temporary Files` section. "thinking" files and possibly another data source which may be added to if given explicit permission.
 - This is a purely probing invocation. You may read any file in the `Domain` to gather context and use git to gather information, but no `git reset` under any condition.
+
+## Code Changes
+- When working on a source code repository, all destructive changes should be chronicled in a JSON array stored at `ai-tmp/changes.json` (stored in the repository root).
 
 ## Timestamp
 - Whenever asked to add a timestamp, the preferred format is an ISO-8601 and RFC-3339 compatible "datetime" string in UTC (Zulu) timezone.

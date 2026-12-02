@@ -119,6 +119,8 @@ end, { nargs = 1 } );
 -- Editconfig
 vim.api.nvim_create_user_command( 'EditConfig', function(opts)
 	vim.cmd('edit ' .. vim.fn.stdpath('config') .. path.DIRECTORY_SEPARATOR .. 'init.lua' );
+	vim.cmd('edit ' .. vim.env.HOME .. path.DIRECTORY_SEPARATOR .. '.vimrc' );
+	vim.cmd('edit ' .. vim.fn.stdpath('config') .. path.DIRECTORY_SEPARATOR .. 'coc-settings.json' );
 end, { nargs = 0 } );
 
 --vim.cmd.autocmd( 'BufEnter,BufRead *.xml,*.html,*.xhtml,*.CT source ' .. path.join( vim.g.PLUGINS_PATH, 'XML-Folding', 'plugin', 'XMLFolding.vim' ) );
