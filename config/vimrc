@@ -251,6 +251,10 @@ nnoremap <M-F> cefalse<esc>
 nnoremap <M-N> cenull<esc>
 " Alt+O Open netrw in a left-most vetical split
 nnoremap <M-O> :Vexplore<cr>
+" Ctrl+n cnext
+nnoremap <C-n> :cnext<cr>
+" Ctrl+p cnext
+nnoremap <C-p> :cprev<cr>
 "Gnome Terminal
 "" Alt+[ Previous Buffer
 "nnoremap <esc>[ :bp<cr>

@@ -13,7 +13,7 @@ export COREPACK_ENABLE_AUTO_PIN=0;
 export COREPACK_ENABLE_PROJECT_SPEC=0;
 export PNPM_HOME="$HOME/.local/share/pnpm";
 export NODE_PATH="$PNPM_HOME/global/5/node_modules:$NODE_PATH:/usr/local/lib/node_modules:$HOME/.local/lib/node_modules";
-export PATH=$HOMEBIN:$HOME/bin:$PNPM_HOME:/snap/bin:$PATH:$GOPATH/bin;
+export PATH=$HOMEBIN:$HOME/bin:$PNPM_HOME:$PNPM_HOME/bin:/snap/bin:$PATH:$GOPATH/bin;
 export RIPGREP_CONFIG_PATH="$HOME/dev/odds-and-ends/config/ripgreprc";
 export GHIDRA_INSTALL_DIR="$HOME/app/ghidra_11.4_PUBLIC";
 if [[ $(uname -o) == 'Android' ]]; then
@@ -101,7 +101,8 @@ git config --global alias.co commit
 git config --global alias.cl clone
 git config --global alias.pom 'pull origin main'
 git config --global alias.pow 'pull origin wip'
-git config --global alias.unstage 'reset HEAD ---'
+git config --global alias.unstage-all 'reset HEAD ---';
+git config --global alias.unstage-file 'restore --staged';
 git config --global alias.last 'log -l HEAD'
 git config --global alias.cg 'config --global'
 git config --global alias.change '!git add --all . && git commit -m '
