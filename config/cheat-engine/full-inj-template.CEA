@@ -1,9 +1,9 @@
 { Game   : AtomicHeart  
-  Version: 
-  Date   : 2025-11-15
-  Author : willa
+	Version: 
+	Date   : 2025-11-15
+	Author : willa
 
-  This script does blah blah blah
+	This script does blah blah blah
 }
 
 define(address,"AtomicHeart-Win64-Shipping.exe"+F0FB80)
@@ -20,36 +20,36 @@ label(return)
 newmem:
 
 code:
-  movss [rcx+08],xmm1
-  ret 
-  int 3 
-  int 3 
-  int 3 
-  int 3 
-  int 3 
-  int 3 
-  int 3 
-  int 3 
-  jmp return
+	movss [rcx+08],xmm1
+	ret 
+	int 3 
+	int 3 
+	int 3 
+	int 3 
+	int 3 
+	int 3 
+	int 3 
+	int 3 
+	jmp return
 
 address:
-  jmp far newmem
+	jmp far newmem
 return:
 
 [DISABLE]
 
 address:
-  db bytes
-  // movss [rcx+08],xmm1
-  // ret 
-  // int 3 
-  // int 3 
-  // int 3 
-  // int 3 
-  // int 3 
-  // int 3 
-  // int 3 
-  // int 3 
+	db bytes
+	// movss [rcx+08],xmm1
+	// ret 
+	// int 3 
+	// int 3 
+	// int 3 
+	// int 3 
+	// int 3 
+	// int 3 
+	// int 3 
+	// int 3 
 
 dealloc(newmem)
 

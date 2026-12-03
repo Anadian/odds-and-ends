@@ -1,32 +1,32 @@
 :c:Tcs::{
-    SendText( "The caller stated" )
+	SendText( "The caller stated" )
 }
 :c:tcs::{
-    SendText( "the caller stated" )
+	SendText( "the caller stated" )
 }
 :c:Ts::{
 	SendText( "The suspect" )
 }
 :c:ts::{
-    SendText( "the suspect" )
+	SendText( "the suspect" )
 }
 :c:tss::{
-    SendText( "the suspects" )
+	SendText( "the suspects" )
 }
 :c:tdi::{ ; Time date ISO
-    SendText( FormatTime(,"yyyy-MM-dd") )
+	SendText( FormatTime(,"yyyy-MM-dd") )
 }
 :c:tti::{
-    SendText( FormatTime(,"HH:mm") )
+	SendText( FormatTime(,"HH:mm") )
 }
 :c:tdt::{ ; Text
-    SendText( FormatTime(,"LongDate") )
+	SendText( FormatTime(,"LongDate") )
 }
 :c:ttt::{
-    SendText( FormatTime(,"h:mm tt") )
+	SendText( FormatTime(,"h:mm tt") )
 }
 :c:aa::{
-    SendText( "at around" )
+	SendText( "at around" )
 }
 :c:tdti::{
 	SendText( FormatTime(,"yyyy-MM-ddTHH:mm:ss") )

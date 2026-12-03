@@ -1,28 +1,28 @@
 
 ::tcs::{
-    Send( "the caller stated" )
+	Send( "the caller stated" )
 }
 ::Tcs::{
-    Send( "The caller stated" )
+	Send( "The caller stated" )
 }
 ::ts::{
-    Send( "the suspect" )
+	Send( "the suspect" )
 }
 ::tss::{
-    Send( "the suspects" )
+	Send( "the suspects" )
 }
 ::tdi::{ ; Time date ISO
-    Send( FormatTime("yyyy-MM-dd") )
+	Send( FormatTime("yyyy-MM-dd") )
 }
 ::tti::{
-    Send( FormatTime("HH:mm") )
+	Send( FormatTime("HH:mm") )
 }
 ::tdt::{ ; Text
-    Send( FormatTime("LongDate") )
+	Send( FormatTime("LongDate") )
 }
 ::ttt::{
-    Send( FormatTime("Time") )
+	Send( FormatTime("Time") )
 }
 ::aa::{
-    Send( "at approximately" )
+	Send( "at approximately" )
 }

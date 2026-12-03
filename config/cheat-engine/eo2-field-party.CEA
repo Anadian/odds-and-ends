@@ -1,9 +1,9 @@
 { Game   : Etrian Odyssey 2.exe
-  Version: 
-  Date   : 2026-02-11
-  Author : willa
+	Version: 
+	Date   : 2026-02-11
+	Author : willa
 
-  This script does blah blah blah
+	This script does blah blah blah
 GameAssembly.dll+100A369: 8B 41 10           - mov eax,[rcx+10]
 // ---------- INJECTING HERE ----------
 GameAssembly.dll+100A36C: 89 43 44           - mov [rbx+44],eax
@@ -71,11 +71,11 @@ NewMemory:
 	db '<FieldPartyEffectiveAddress:u64*6>'
 	FieldPartyEffectiveAddressLabel:
 	dq 00 // Buffer Address
-    dq 00 // Slot0
-    dq 00 // Slot1
-    dq 00
-    dq 00
-    dq 00 // Slot4
+		dq 00 // Slot0
+		dq 00 // Slot1
+		dq 00
+		dq 00
+		dq 00 // Slot4
 	db '</FieldPartyEffectiveAddress:u64*6>'
 	db '<FreeMoveEnabled:u8>'
 	FreeMoveEnabledLabel:
@@ -97,15 +97,15 @@ print( 'LuaCode1' );
 SlotTable = {};
 function SlotTable:new( slots_array )
 	print( 'Creating new SlotTable.' );
-    local this = {
+		local this = {
 		slots = ( slots_array or {0,0,0,0,0} ),
 		noop = false,
 		baseLabel = 'FieldPartyEffectiveAddressLabel',
 		bufferValue = 0451,
 		maxSlots = 5
 	};
-    printf( 'Have this: baseLabel=%s bufferValue=%d maxSlots=%d', this.baseLabel, this.bufferValue, this.maxSlots );
-    setmetatable( this, {
+		printf( 'Have this: baseLabel=%s bufferValue=%d maxSlots=%d', this.baseLabel, this.bufferValue, this.maxSlots );
+		setmetatable( this, {
 		__index = SlotTable,
 		__newindex = function( this, slot, value )
 			printf( 'Attempting set slot %d to %d', slot, value );
@@ -124,23 +124,23 @@ function SlotTable:new( slots_array )
 			return _return;
 		end
 	} );
-    print( 'Set metatable for this.' );
+		print( 'Set metatable for this.' );
 	this:read();
 	--this:write();
-    return this;
+		return this;
 end
 
 function SlotTable:exists( value )
 	local _return = 0;
 	for i in ipairs( self.slots ) do
 		printf( 'Checking %d/%d: %d == %d ?', i, #self.slots, self.slots[i], value );
-    	if( self.slots[i] == value ) then
-        	_return = i;
+			if( self.slots[i] == value ) then
+					_return = i;
 			printf( 'Found match (%d) should break.', _return );
-            break;
-        end
-    end
-    return _return;
+						break;
+				end
+		end
+		return _return;
 end
 
 function SlotTable:read()
@@ -151,7 +151,7 @@ function SlotTable:read()
 		end
 	else
 		for i in ipairs( self.slots ) do
-        	printf( 'read %d/%d', i, #self.slots );
+					printf( 'read %d/%d', i, #self.slots );
 			self.slots[i] = self:getU64FromOffsetIndex( i );
 		end
 	end
@@ -203,14 +203,14 @@ function SlotTable:getAddressFromOffsetIndex( index )
 	printf( 'getAddressFromOffsetIndex received %d', index );
 	local _return = nil;
 	if( self.noop ~= true and index >= 0 and index <= self.maxSlots ) then
-    	print( 'Checks passed.' );
+			print( 'Checks passed.' );
 		local address_string = self.baseLabel;
-        print( 'address_string: ', address_string );
+				print( 'address_string: ', address_string );
 		if( index > 0 ) then
 			local offset = string.format( '+%02x', index * 8 );
-        	print( 'offset: ', offset );
+					print( 'offset: ', offset );
 			address_string = address_string..offset;
-        	print( 'address_string: ', address_string );
+					print( 'address_string: ', address_string );
 		end
 		_return = getAddressSafe( address_string );
 	end
@@ -266,7 +266,7 @@ FieldPartyCodeLabel:
 
 FieldPartyAddress:
 	jmp FieldPartyInsLabel
-    db FieldPartyNops
+		db FieldPartyNops
 
 FieldPartyReturnLabel:
 	//ret
@@ -281,7 +281,7 @@ FieldPartyReturnLabel:
 	registerSymbol(FieldPartyEffectiveAddressLabel)
 	registerSymbol(FieldPartyInsLabel)
 	registerSymbol(FieldPartyCodeLabel)
-    registerSymbol(FieldPartyReturnLabel)
+		registerSymbol(FieldPartyReturnLabel)
 	registerSymbol(FreeMoveEnabledLabel)
 	registerSymbol(FreeMoveSpeedLabel)
 	registerSymbol(SkipFreeMoveLabel)
@@ -293,7 +293,7 @@ FieldPartyAddress:
 	readmem(FieldPartyBackupLabel,FieldPartyBytesLength)
 
 	luaCall(print('unregisterSymbols'))
-    unregisterSymbol(FieldPartyAddress)
+		unregisterSymbol(FieldPartyAddress)
 	unregisterSymbol(FieldPartyBytes)
 	unregisterSymbol(FieldPartyBytesLength)
 	unregisterSymbol(FieldPartyNops)
@@ -303,7 +303,7 @@ FieldPartyAddress:
 	unregisterSymbol(FieldPartyEffectiveAddressLabel)
 	unregisterSymbol(FieldPartyInsLabel)
 	unregisterSymbol(FieldPartyCodeLabel)
-    unregisterSymbol(FieldPartyReturnLabel)
+		unregisterSymbol(FieldPartyReturnLabel)
 	//HP
 	//FreeMove
 	unregisterSymbol(FreeMoveEnabledLabel)

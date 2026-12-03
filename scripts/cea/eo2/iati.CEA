@@ -56,10 +56,10 @@ IAITI0Ins:
 	xor eax,eax
 	nop dword ptr [rax+00]
 	IAITI0InsLabel:
-    push rcx
-    mov rcx,[rdx+68]
-    mov [IAITI0EffectiveAddressLabel],rcx
-    pop rcx
+	push rcx
+	mov rcx,[rdx+68]
+	mov [IAITI0EffectiveAddressLabel],rcx
+	pop rcx
 
 	jmp IAITI0ReturnLabel
 
