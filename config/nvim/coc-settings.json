@@ -1,0 +1,8 @@
+{
+	"signature.target": "echo",
+	"diagnostic.virtualText": false,
+	"diagnostic.messageTarget": "echo",
+	"diagnostic.enableMessage": "never",
+	"suggest.enableFloat": false,
+	"suggest.snippetIndicator": ""
+}

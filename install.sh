@@ -63,10 +63,12 @@ declare -A Map=(
 	#['scripts/bash/shims/create-node-bash-shim.sh']="$install_directory/create-node-bash-shim"
 	#['scripts/bash/shims/cno-project.sh']="$install_directory/cno-project"
 	#config/vim
-	['config/vimrc']="$HOME/.vimrc"
+	['config/nvim/vimrc.vim']="$HOME/.vimrc"
 	#['config/nvim_init.vim']="$HOME/.config/nvim/init.vim"
-	['config/nvim-init.lua']="$HOME/.config/nvim/init.lua"
+	['config/nvim/nvim-init.lua']="$HOME/.config/nvim/init.lua"
+	['config/nvim/coc-settings.json']="$HOME/.config/nvim/coc-settings.json"
 	# bashmarks
+	['scripts/bash/bashmarks.sh']="$install_directory/bashmarks.sh"
 	['config/bashmarks-sdirs.bash']="$HOME/.sdirs"
 	# AI
 	['scripts/ai/rules.md']="$HOME/ai/rules.md"

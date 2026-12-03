@@ -47,6 +47,8 @@ alias retroarch="/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=an
 alias melonds="/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=antimicrox --file-forwarding io.github.antimicrox.antimicrox & gamemoderun melonds-emulator;";
 alias doc="sudo docker";
 alias ollama="sudo docker exec -it ollama ollama";
+alias clang-paths-predefined='clang -v -dM -E -x c /dev/null';
+alias gcc-paths-predefined='echo | gcc -v -dM -E -x c -Wp,-v -';
 # Functions
 empty-dir(){
 	for ((i=1; i <= $#; i++))
