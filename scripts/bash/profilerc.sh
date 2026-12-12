@@ -49,6 +49,8 @@ alias doc="sudo docker";
 alias ollama="sudo docker exec -it ollama ollama";
 alias clang-paths-predefined='clang -v -dM -E -x c /dev/null';
 alias gcc-paths-predefined='echo | gcc -v -dM -E -x c -Wp,-v -';
+alias discrete-gpu-state='cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status'
+
 # Functions
 empty-dir(){
 	for ((i=1; i <= $#; i++))
@@ -71,6 +73,27 @@ full-path(){
 	ls ${PWD}/$1
 	return 0;
 }
+edit-bash-config(){
+	paths_array=( "$HOME/.profilerc" "$HOME/.brashrc" "$HOME/.profile" "$HOME/.login" "$HOME/.bash_profile" "$HOME/.bash_profile" "$HOME/.gitconfig" "$HOME/.netrc" "$HOME/.npmrc" "/etc/bashrc" "/etc/bash.bashrc" "/etc/crontab" "/etc/environment" "/etc/environment.d" "/etc/hosts" "/etc/inputrc" "/etc/profile" "/etc/profile.d" "/etc/sudoers" "/etc/sudo.conf" "/etc/sudoers.d" "/etc/fstab" "/etc/mime.types" "/etc/ld.so.conf" "/etc/ld.so.conf.d" "/etc/wgetrc" );
+	output_string='';
+	for path_string in "${paths_array[@]}"; do
+		if [[ -d "$path_string" ]]; then
+			tmp_array=( $path_string/* );
+			output_string+=${tmp_array[@]};
+		elif [[ -r "$path_string" && -s "$path_string" ]]; then
+			output_string+="$path_string ";
+		fi
+	done
+	if (( ${PROFILE_DEBUG:-0} == 1 )); then
+		echo "paths_array=${paths_array[@]}";
+		echo "output_string=$output_string";
+		echo "command=$(which nvim)";
+	else
+		$(which nvim) $output_string;
+	fi
+	return 0;
+}
+
 if [[ "$XDG_SESSION_DESKTOP" == 'Gnome' ]]; then
 	gnome-screen-idle-delay(){
 		_return=0;
@@ -103,7 +126,7 @@ git config --global alias.co commit
 git config --global alias.cl clone
 git config --global alias.pom 'pull origin main'
 git config --global alias.pow 'pull origin wip'
-git config --global alias.unstage-all 'reset HEAD ---';
+git config --global alias.unstage-all 'reset HEAD --';
 git config --global alias.unstage-file 'restore --staged';
 git config --global alias.last 'log -l HEAD'
 git config --global alias.cg 'config --global'

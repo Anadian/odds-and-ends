@@ -5,20 +5,21 @@
 	"main": "source/main.js",
 	"devDependencies": {
 		"hjson": "^3.2.2",
-		"npm-check-updates": "^16.6.2",
+		"npm-check-updates": "^23.1.1",
 		"standard-version": "^9.5.0"
 	},
 	"scripts": {
-		"test": "ava -v ./source/main.test.js",
+		"test": "node --test ./src/*.test.js",
 		"coverage": "c8 pnpm test",
 		"coverage-report": "c8 report -r=text-lcov > coverage/lcov.txt",
 		"ci": "pnpm coverage && pnpm coverage-report",
-		"lint": "eslint ./source/main.js",
-		"generate-docs": "extract-documentation-comments -I source/main.js -O API.md",
-		"update-config": "hjson -j ci/github-actions.hjson | json2yaml --preserve-key-order -o .github/workflows/ci.yml",
+		"lint": "eslint ./src/*.js",
+		"generate-docs": "extract-documentation-comments -I src/*.js -O API.md",
+		"update-config": "hjson -j ci/github-actions.hjson | json2yaml -o .github/workflows/ci.yml && git change 'chore: Updated GitHub Actions.'",
 		"update-deps": "npm-check-updates -u",
 		"release": "standard-version",
-		"publish-release": "git push --follow-tags origin main && pnpm publish"
+		"publish-release": "git push --follow-tags origin main && pnpm publish",
+		"do-ci": "pnpm coverage && pnpm coverage-report"
 	},
 	"repository": {
 		"type": "git",
@@ -127,10 +128,8 @@
 		]
 	},
 	"dependencies": {
-		"@inquirer/prompts": "^3.2.0",
-		"application-log-winston-interface": "^3.1.0",
-		"parse-json": "^8.1.0",
-		"shelljs": "^0.8.5",
+		"@inquirer/prompts": "^9.0.0",
+		"shelljs": "^0.10.0",
 		"speakingurl": "^14.0.1"
-	},
+	}
 }

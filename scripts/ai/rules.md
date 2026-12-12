@@ -21,9 +21,9 @@
 - The approved locations, their relative preference, and intended use case are:
 | Path | Use case |
 | --- | --- |
-| `$HOME/ai/tmp/` | The primary, preferred location for all files. |
+| `$HOME/ai/$PROJECT_DIRECTORY/` | The primary, preferred location for all files. "$PROJECT_DIRECTORY" is not actually an environment variable but a place holder for the name of a project's directory, or just $PWD, so, for example, files pertaining to invocations working on a repo `pokeplatinum` should go in a directory called `~/ai/pokeplatinum`. |
 | `/tmp/opencode/` | A default, less accountable directory provided by the MCP itself. Should only be used for large, messy experiments unlikely to have any value for future invocations. |
-| `./ai-tmp/` | This is a directory within the root of the repository or `Domain`-specified directory. Should be used when modifying source code in a repository (see `Code Changes`) and for select assessments and scripts intended to have actionable use for future invocations in this same domain. |
+| `./ai-tmp/` | This is a directory within the root of the repository or `Domain`-specified directory. Should be used when modifying source code in a repository (see `Code Changes`) and for select assessments and scripts intended to have actionable use for future invocations in this same domain. Should only exist in a "work-in-progress" branch and be moved to the user-level directory before being merged into the main branch. |
 
 ## Domain
 - The user will provide you with a domain: a subset specifying files you can read and, if running a destructive operation, another subset of files you may write.
@@ -55,7 +55,8 @@
 - This is a purely probing invocation. You may read any file in the `Domain` to gather context and use git to gather information, but no `git reset` under any condition.
 
 ## Code Changes
-- When working on a source code repository, all destructive changes should be chronicled in a JSON array stored at `ai-tmp/changes.json` (stored in the repository root).
+- When working on a source code repository, all destructive changes should be chronicled in a JSON array stored at `~/ai/<PROJECT_DIRECTORY>/changes.json`.
+- The objects in the `chanages.json` array should be valid objects per `~/ai/change-object.schema.json`.
 
 ## Timestamp
 - Whenever asked to add a timestamp, the preferred format is an ISO-8601 and RFC-3339 compatible "datetime" string in UTC (Zulu) timezone.
