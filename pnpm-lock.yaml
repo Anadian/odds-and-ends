@@ -11,6 +11,9 @@ importers:
       '@inquirer/prompts':
         specifier: ^9.0.0
         version: 9.0.0(@types/node@20.19.43)
+      hjson:
+        specifier: ^3.2.2
+        version: 3.2.2
       shelljs:
         specifier: ^0.10.0
         version: 0.10.0
@@ -18,9 +21,6 @@ importers:
         specifier: ^14.0.1
         version: 14.0.1
     devDependencies:
-      hjson:
-        specifier: ^3.2.2
-        version: 3.2.2
       npm-check-updates:
         specifier: ^23.1.1
         version: 23.1.1
