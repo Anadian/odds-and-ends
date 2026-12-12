@@ -21,7 +21,7 @@ if [[ $EUID == 0 ]]; then
 	#printf 'We are root.\n';
 	install_directory='/usr/local/bin';
 	#npm global dependencies.
-	pnpm install --global shelljs inquirer;
+	pnpm install --global shelljs inquirer hjson;
 else
 	install_directory=$HOME/.local/bin;
 	mkdir -p $install_directory;

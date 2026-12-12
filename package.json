@@ -1,10 +1,9 @@
 {
-	"name": "oddsandends",
+	"name": "odds-and-ends",
 	"version": "0.0.2",
 	"description": "Various scripts and single-source-file tools, mostly for personal use.",
 	"main": "source/main.js",
 	"devDependencies": {
-		"hjson": "^3.2.2",
 		"npm-check-updates": "^23.1.1",
 		"standard-version": "^9.5.0"
 	},
@@ -46,7 +45,8 @@
 		"create-github-project": "./scripts/node/create-github-project.js",
 		"cno-project": "./scripts/node/cno-project.js",
 		"init-node-project": "./scripts/node/init-node-project.js",
-		"sluggify-filename": "./scripts/node/sluggify-filename.sh.js"
+		"sluggify-filename": "./scripts/node/sluggify-filename.sh.js",
+		"kscreen-doctor-brightness": "./scripts/node/kscreen-doctor-brightness.js"
 	},
 	"engines": {
 		"node": ">=14.8.0"
@@ -130,6 +130,7 @@
 	"dependencies": {
 		"@inquirer/prompts": "^9.0.0",
 		"shelljs": "^0.10.0",
+		"hjson": "^3.2.2",
 		"speakingurl": "^14.0.1"
 	}
 }
