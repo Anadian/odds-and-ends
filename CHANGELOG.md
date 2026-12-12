@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.4](https://github.com/Anadian/odds-and-ends/compare/v0.0.3...v0.0.4) (2026-12-12)
+
+
+### Features
+
+* `kscreen-doctor-brightness` minor bump. ([f15eecd](https://github.com/Anadian/odds-and-ends/commit/f15eecdef814399e5c59e0a9a05526785ea69b3c))
+
+
+### Chores
+
+* new `pnpm-lock.yaml.` ([3419de1](https://github.com/Anadian/odds-and-ends/commit/3419de17688f939511d0aaa81df844a951a56f85))
+
 ### [0.0.3](https://github.com/Anadian/odds-and-ends/compare/v0.0.2...v0.0.3) (2026-12-12)
 
 
