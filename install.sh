@@ -21,11 +21,11 @@ if [[ $EUID == 0 ]]; then
 	#printf 'We are root.\n';
 	install_directory='/usr/local/bin';
 	#npm global dependencies.
-	pnpm install --global shelljs hjson odds-and-ends;
+	pnpm install --global shelljs hjson oddsandends;
 else
 	install_directory=$HOME/.local/bin;
 	mkdir -p $install_directory;
-	pnpm install --global shelljs hjson odds-and-ends;
+	pnpm install --global shelljs hjson oddsandends;
 fi
 declare -A Map=(
 	#scripts/bash
@@ -117,5 +117,5 @@ else
 	rm -f $install_directory/init-node-project;
 	rm -f $install_directory/create-node-bash-shim;
 	rm -f $install_directory/cno-project;
-	pnpm rm --global shelljs hjson odds-and-ends;
+	pnpm rm --global shelljs hjson oddsandends;
 fi
