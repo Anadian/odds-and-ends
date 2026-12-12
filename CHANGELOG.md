@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.3](https://github.com/Anadian/odds-and-ends/compare/v0.0.2...v0.0.3) (2026-12-12)
+
+
+### Features
+
+* New Node script: `kscreen-doctor-brightness`. ([71bc97b](https://github.com/Anadian/odds-and-ends/commit/71bc97b39637f7686d1160cdcf48965ad42d3e89))
+* New Nvim config and including the bashmarks .sdirs file. ([cf7b89b](https://github.com/Anadian/odds-and-ends/commit/cf7b89b79b1e4b4103ebbf43eebd96a922ddc6bc))
+
+
+### Bug Fixes
+
+* Correcting Nvim init lua name. ([1b7a3af](https://github.com/Anadian/odds-and-ends/commit/1b7a3af8253a0eccdd97b36b51f8eb6cba28a4b3))
+* Fixed typo in install.sh. ([36c31fa](https://github.com/Anadian/odds-and-ends/commit/36c31faaad79bfd178b80c876e6f17014158c237))
+* Minor fixes and further cleaning. ([398202f](https://github.com/Anadian/odds-and-ends/commit/398202f493c949111ce7e7eba57cb0282b8a1b99))
+
+
+### Refactoring
+
+* Massive cleaning and improvements. ([8a6a2bd](https://github.com/Anadian/odds-and-ends/commit/8a6a2bddac93f6d6f5864eb58043e6d8dce48221))
+
+
+### Chores
+
+* Cleaning root. ([e448eb9](https://github.com/Anadian/odds-and-ends/commit/e448eb97323d79266a70c9990f2561612d400ec5))
+* Massive update. ([1720672](https://github.com/Anadian/odds-and-ends/commit/1720672a2be381eb74b1a82393ed8b2dd5313ecc))
+
 ### [0.0.2](https://github.com/Anadian/OddsandEnds/compare/v0.0.1...v0.0.2) (2023-10-24)
 
 
