@@ -1,5 +1,5 @@
 {
-	"name": "oddsandends",
+	"name": "@anad/odds-and-ends",
 	"version": "0.1.0",
 	"description": "Various scripts and single-source-file tools, mostly for personal use.",
 	"main": "source/main.js",
