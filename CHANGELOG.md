@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.1](https://github.com/Anadian/odds-and-ends/compare/v0.1.0...v0.1.1) (2026-12-14)
+
+
+### Chores
+
+* Updated `package.json`. ([b7cb420](https://github.com/Anadian/odds-and-ends/commit/b7cb420c76b711a872cf52f718e0bf2297b76c9b))
+
 ## [0.1.0](https://github.com/Anadian/odds-and-ends/compare/v0.0.4...v0.1.0) (2026-12-12)
 
 
